@@ -33,7 +33,7 @@
             }
         }
         span{
-            font-size: 12px;
+            font-size: 13px;
             width: 300px;
         }
     }
@@ -48,7 +48,8 @@
             input[type="email"]{
                 width: 250px;
             }
-            textarea{
+            span{
+                font-size: 13px;
                 width: 250px;
             }
             input[type="submit"]{
