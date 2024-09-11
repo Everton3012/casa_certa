@@ -60,7 +60,7 @@ export const Form = () => {
                     placeholder="email"
                 />
                 <span className={styles.termos}> <input type="checkbox"/> Eu aceito os termos e condições, política de <button><strong>privacidade e cookies</strong></button></span>
-                <span><input type="checkbox" /> Deseja trabalhar conosco?</span>
+                <span><input type="checkbox"/> Deseja trabalhar conosco?</span>
                 <input type="submit" value="cadastrar" />
             </form>
         </div>
