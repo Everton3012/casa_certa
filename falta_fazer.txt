@@ -1,0 +1,5 @@
+modal de altorização
+validação de checkbox
+as imagens das plataformas aparecerem
+coleta de dados
+alteração de imagens e informações no cosmic
