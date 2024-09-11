@@ -6,12 +6,12 @@ import styles from "./styles.module.scss";
 export const Form = () => {
     const [name, setName] = useState<string>();
     const [email, setEmail] = useState<string>();
-    const [tel, setTel] = useState<string>();
+    const [msg, setMsg] = useState<string>();
 
     const sendEmail = (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
 
-        if (name === " " || email === " " || tel === " ") {
+        if (name === " " || email === " " || msg === " ") {
             alert("Prencha todos os campos");
             return;
         }
@@ -19,7 +19,7 @@ export const Form = () => {
         const templeteParams = {
             to_name: "Everton",
             from_name: name,
-            tel: tel,
+            message: msg,
             "e-mail": email,
         };
 
@@ -63,12 +63,12 @@ export const Form = () => {
                 />
                 <input
                     onChange={(e:ChangeEvent<HTMLInputElement>) => setEmail(e.target.value)}
-                    value={tel}
+                    value={email}
                     type="tel"
                     name="tel"
                     placeholder="telefone"
                 />
-                <input type="submit" value="Cadastrar" />
+                <input type="submit" value="cadastrar" />
             </form>
         </div>
     );

@@ -19,7 +19,7 @@ export default async function Home() {
         bannerUrl={object.metadata.banner.url}/>
       <Container>
         <Services object={object} />
-        <Footer object={object} />
+        <Footer/>
       </Container>
     </main>
   );

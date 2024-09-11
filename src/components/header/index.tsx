@@ -26,7 +26,7 @@ export const Header = () => {
           <nav className={styles.nav}>
             <Link href={"/"}>Home</Link>
             <Link href={"#servicos"}>Serviços</Link>
-            <Link href={"#contatos"}>Contatos</Link>
+            <Link href={"#cadastro"}>Cadastro</Link>
           </nav>
         </div>
       </div>

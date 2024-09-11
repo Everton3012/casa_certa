@@ -1,5 +1,5 @@
 .form {
-
+    margin-top: 20px;
     form {
         display: flex;
         flex-direction: column;
@@ -22,6 +22,7 @@
             border-radius: 10px;
             font-size: 18px;
             padding: 10px;
+            margin-bottom: 20px;
             cursor: pointer;
             transition: all 0.3s;
             &:hover{
@@ -31,7 +32,16 @@
                 transform: scale(0.9);
             }
         }
-        
+        textarea{
+            font-weight: normal;
+            border-radius: 10px;
+            padding: 10px;
+            outline: none;
+            font-size: 16px;
+            resize: none;
+            width: 400px;
+            height: 200px;
+        }
     }
 }
 
