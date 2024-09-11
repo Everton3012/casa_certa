@@ -6,12 +6,11 @@ import styles from "./styles.module.scss";
 export const Form = () => {
     const [name, setName] = useState<string>();
     const [email, setEmail] = useState<string>();
-    const [msg, setMsg] = useState<string>();
 
     const sendEmail = (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
 
-        if (name === " " || email === " " || msg === " ") {
+        if (name === " " || email === " ") {
             alert("Prencha todos os campos");
             return;
         }
@@ -19,7 +18,6 @@ export const Form = () => {
         const templeteParams = {
             to_name: "Everton",
             from_name: name,
-            message: msg,
             "e-mail": email,
         };
 
@@ -62,7 +60,7 @@ export const Form = () => {
                     placeholder="email"
                 />
                 <span className={styles.termos}> <input type="checkbox"/> Eu aceito os termos e condições, política de <button><strong>privacidade e cookies</strong></button></span>
-                <span><input type="checkbox" /> deseja trabalhar conosco?</span>
+                <span><input type="checkbox" /> Deseja trabalhar conosco?</span>
                 <input type="submit" value="cadastrar" />
             </form>
         </div>

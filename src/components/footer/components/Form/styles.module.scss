@@ -33,8 +33,8 @@
             }
         }
         span{
-            font-size: 10px;
-            width: 400px;
+            font-size: 12px;
+            width: 300px;
         }
     }
 }
@@ -44,14 +44,14 @@
     .form{
         form {
 
-            input[type="text"]{
+            input[type="text"],
+            input[type="email"]{
                 width: 250px;
             }
             textarea{
                 width: 250px;
             }
             input[type="submit"]{
-
                 width: 100px;
                 background: #ccc;
                 border: none;
