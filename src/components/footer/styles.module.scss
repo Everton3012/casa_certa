@@ -7,16 +7,17 @@
         color: black;
     }
 }
+
 .footer{
 
     display: flex;
     width: 100%;
     align-items: center;
-    justify-content: space-around;
+    justify-content: space-evenly;
     > .links{
         display: flex;
-    justify-content: space-between;
-    align-items: center;
+        justify-content: space-between;
+        align-items: center;
         gap: 1em;
         flex-direction: column;
         button{
@@ -24,9 +25,6 @@
             text-decoration: none;
             color: white;
             border-radius: 10px;
-        }
-        .background{
-            background: rgb(54, 54, 54)
         }
     }
 
