@@ -57,17 +57,12 @@ export const Form = () => {
                 <input
                     onChange={(e:ChangeEvent<HTMLInputElement>) => setEmail(e.target.value)}
                     value={email}
-                    type="text"
+                    type="email"
                     name="email"
                     placeholder="email"
                 />
-                <input
-                    onChange={(e:ChangeEvent<HTMLInputElement>) => setEmail(e.target.value)}
-                    value={email}
-                    type="tel"
-                    name="tel"
-                    placeholder="telefone"
-                />
+                <span className={styles.termos}> <input type="checkbox"/> Eu aceito os termos e condições, política de <button><strong>privacidade e cookies</strong></button></span>
+                <span><input type="checkbox" /> deseja trabalhar conosco?</span>
                 <input type="submit" value="cadastrar" />
             </form>
         </div>

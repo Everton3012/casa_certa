@@ -7,7 +7,7 @@
         justify-content: center;
         gap: 0.5em;
         input[type="text"],
-        input[type="tel"]{
+        input[type="email"]{
             border-radius: 10px;
             outline: none;
             padding: 20px 10px;
@@ -32,15 +32,9 @@
                 transform: scale(0.9);
             }
         }
-        textarea{
-            font-weight: normal;
-            border-radius: 10px;
-            padding: 10px;
-            outline: none;
-            font-size: 16px;
-            resize: none;
+        span{
+            font-size: 10px;
             width: 400px;
-            height: 200px;
         }
     }
 }
@@ -65,5 +59,6 @@
                 font-size: 18px;
                 padding: 10px;
             }
-        }}
+        }
+    }
 }
