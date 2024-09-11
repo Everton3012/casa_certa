@@ -7,18 +7,18 @@ import { Analytics } from "@vercel/analytics/react"
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "DevMotors - Sua oficina especializada",
-  description: "Oficina de carros em São Paulo",
+  title: "Casa Certa - Sua plataforma de apoio residencial",
+  description: "Sua plataforma de apoio residencial",
   keywords: [
-    "DevMotors",
-    "oficina",
-    "oficina de carros",
-    "carros",
-    "manutenção de carros",
-    "troca de oléo",
+    "Casa Certa",
+    "manutenção",
+    "pintor",
+    "pintura",
+    "obra",
+    "troca de resistencia",
   ],
   openGraph: {
-    title: "DevMotors - Sua oficina especializada",
+    title: "Casa Certa - Sua plataforma de apoio residencial",
     images: [`${process.env.NEXT_PUBLIC_URL}/logo.jpg`],
   },
   robots: {
