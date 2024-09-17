@@ -1,5 +1,8 @@
 import styles from "./styles.module.scss"
 import { Form } from "./components/Form";
+import { IoLogoGooglePlaystore } from "react-icons/io5";
+import { FaApple } from "react-icons/fa";
+
 
 export const Footer = () => {
     return (
@@ -7,12 +10,28 @@ export const Footer = () => {
             <h3>Cadastro</h3>
             <footer id="contato" className={styles.footer}>
                 <div className={styles.links}>
-                    <h4>disponivel nas seguintes plataformas</h4>
+                    
                     <button className={styles.background}   >
-                        <img src="../../../public/images/android_logo.png" alt="baixe no android"/>
+                        <div className={styles.Banner}>
+                            <div>
+                                <IoLogoGooglePlaystore size={40} color="white"/>
+                            </div>
+                            <div className="descricao">
+                                <h2>Disponível na</h2>
+                                <h1>Google Play</h1>
+                            </div>
+                        </div>
                     </button>
                     <button className={styles.background}  >
-                        <img src="../../../public/images/apple_logo.png" alt="baixe no ios"/>
+                        <div className={styles.Banner}>
+                        <div>
+                                <FaApple size={40} color="white"/>
+                            </div>
+                            <div className="descricao">
+                                <h2>Disponível na</h2>
+                                <h1>App Store</h1>
+                            </div>
+                        </div>
                     </button>
                 </div>
                 <div className={styles.form}>

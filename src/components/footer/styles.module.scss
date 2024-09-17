@@ -1,3 +1,28 @@
+.Banner {
+    background-color: rgba(0, 0, 0, 0.834);
+    position: relative;
+    width: 230px;
+    height: 60px;
+    border-radius: 6px;
+    display: flex;
+    color: white;
+    padding: 5px 10px;
+    
+    div{
+        h1{
+            margin-left: 10px;
+        }
+        h2{
+            margin-left: 10px;
+            font-size: 18px;
+            text-align: left;
+        }
+    }
+}
+
+
+
+
 .main{
 
     h3{
@@ -21,9 +46,9 @@
         gap: 1em;
         flex-direction: column;
         button{
-            padding: 15px;
+            padding: 3px;
             text-decoration: none;
-            color: white;
+            background-color: #ccc;
             border-radius: 10px;
         }
     }
