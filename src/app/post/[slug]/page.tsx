@@ -5,6 +5,7 @@ import { Hero } from "@/components/hero";
 import { Container } from "@/components/container";
 import Image from "next/image";
 import { Metadata } from "next";
+import { Footer } from "@/components/footer";
 
 export async function generateMetadata({
   params: { slug },
@@ -89,6 +90,9 @@ export default async function Page({
             />
           </div>
         </section>
+      </Container>
+      <Container>
+        <Footer/>
       </Container>
     </main>
   );

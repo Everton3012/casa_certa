@@ -1,4 +1,3 @@
 modal de altorização
 validação de checkbox
 coleta de dados
-alteração de imagens e informações no cosmic
