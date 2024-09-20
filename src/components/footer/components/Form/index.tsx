@@ -50,18 +50,26 @@ export const Form = () => {
                     value={name}
                     type="text"
                     name="name"
-                    placeholder="nome"
+                    placeholder="Digite seu Nome"
                 />
                 <input
                     onChange={(e:ChangeEvent<HTMLInputElement>) => setEmail(e.target.value)}
                     value={email}
                     type="email"
                     name="email"
-                    placeholder="email"
+                    placeholder="Digite seu E-mail"
                 />
-                <span className={styles.termos}> <input type="checkbox"/> Eu aceito os termos e condições, política de <button><strong>privacidade e cookies</strong></button></span>
-                <span><input type="checkbox"/> Deseja trabalhar conosco?</span>
-                <input type="submit" value="cadastrar" />
+               <section className={styles.checkboxContainer}>
+                    <span className={styles.checkboxLabel}>
+                        <input type="checkbox" />  
+                        <span>Eu aceito os termos e condições, política de <strong>privacidade e cookies</strong></span>
+                    </span>
+                    <span className={styles.checkboxLabel}>
+                        <input type="checkbox"/>
+                        <span>Deseja trabalhar conosco?</span>
+                    </span>
+               </section>
+                <input className={styles.buttonSubmit} type="submit" value="Enviar" />
             </form>
         </div>
     );

@@ -11,11 +11,11 @@ export const metadata: Metadata = {
   description: "Sua plataforma de apoio residencial",
   keywords: [
     "Casa Certa",
-    "manutenção",
-    "pintor",
-    "pintura",
-    "obra",
-    "troca de resistencia",
+    "Manutenção",
+    "Pintor",
+    "Pintura",
+    "Obra",
+    "Troca de Resistência",
   ],
   openGraph: {
     title: "Casa Certa - Sua plataforma de apoio residencial",

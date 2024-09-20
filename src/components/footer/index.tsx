@@ -7,35 +7,26 @@ import { FaApple } from "react-icons/fa";
 export const Footer = () => {
     return (
         <main id="cadastro" className={styles.main}>
-            <h3>Cadastro</h3>
+            <h3>Gostaria de ficar por dentro do lançamento?</h3>
             <footer id="contato" className={styles.footer}>
-                <div className={styles.links}>
-                    
+                <div className={styles.form}>
+                    <Form />
+                </div>
+
+                <h4>Em breve nas Lojas:</h4>
+                <div className={styles.links}>                    
                     <button className={styles.background}   >
                         <div className={styles.Banner}>
-                            <div>
-                                <IoLogoGooglePlaystore size={40} color="white"/>
-                            </div>
-                            <div className="descricao">
-                                <h2>Disponível na</h2>
-                                <h1>Google Play</h1>
-                            </div>
+                            <IoLogoGooglePlaystore size={40} color="white"/>
+                            <b>Google Play</b>
                         </div>
                     </button>
                     <button className={styles.background}  >
                         <div className={styles.Banner}>
-                        <div>
-                                <FaApple size={40} color="white"/>
-                            </div>
-                            <div className="descricao">
-                                <h2>Disponível na</h2>
-                                <h1>App Store</h1>
-                            </div>
+                            <FaApple size={40} color="white"/>
+                            <b>App Store</b>
                         </div>
                     </button>
-                </div>
-                <div className={styles.form}>
-                    <Form />
                 </div>
             </footer>
         </main>

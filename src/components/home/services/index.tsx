@@ -7,8 +7,19 @@ export const Services = ({ object }: HomeProps) => {
     <>
       <section className={styles.containerAbout}>
         <article className={styles.innerAbout}>
-          <h1 className={styles.title}>Sobre</h1>
-          <p>{object?.metadata?.about?.description}</p>
+          <h1 className={styles.title}>Sobre o CasaCerta</h1>
+          <p>
+            O CasaCerta é a plataforma definitiva para quem precisa de serviços residenciais de qualidade. Conectamos usuários a uma rede confiável de profissionais qualificados em diversas áreas, desde pequenas reformas até grandes projetos de construção. Nossa missão é simplificar o processo de encontrar, comparar e contratar profissionais, garantindo segurança e transparência em cada etapa.
+          </p>
+
+          <p>
+            Com o CasaCerta, você descreve o serviço que precisa e recebe orçamentos de profissionais verificados. Compare as propostas, leia avaliações de outros clientes e escolha o especialista ideal para o seu projeto. Tudo de forma prática, rápida e segura, direto do seu celular ou computador.
+          </p>
+
+          <p>
+            Seja para consertos rápidos, reformas complexas ou projetos de design, o CasaCerta está aqui para ajudar você a cuidar da sua casa com tranquilidade. Confiança e qualidade são os pilares do nosso serviço, e estamos comprometidos em oferecer a melhor experiência para clientes e profissionais.
+          </p>
+          {/* <p>{object?.metadata?.about?.description}</p> */}
         </article>
         <div className={styles.bannerAbout}>
           <Image
@@ -22,7 +33,7 @@ export const Services = ({ object }: HomeProps) => {
           />
         </div>
       </section>
-      <h2 className={styles.servicesTitle} id="servicos">Conheça nossos serviços</h2>
+      <h2 className={styles.servicesTitle} id="servicos">Quais profissionais eu posso encontrar?</h2>
       <section className={styles.services}>
         {object &&
           object?.metadata?.services?.map((service) => (

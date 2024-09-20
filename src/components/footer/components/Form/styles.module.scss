@@ -11,13 +11,16 @@
             border-radius: 10px;
             outline: none;
             padding: 20px 10px;
-            height: 30px;
-            width: 350px;
+            height: 60px;
+            width: 450px;
             font-size: 16px;
+            margin-top: 16px;
+            border: 1px solid #ccc;
         }
         input[type="submit"]{
             width: 200px;
-            background: #ccc;
+            background: #C98338;
+            color: #FFF;
             border: none;
             border-radius: 10px;
             font-size: 18px;
@@ -32,6 +35,10 @@
                 transform: scale(0.9);
             }
         }
+        input[type="checkbox"]{
+            width: 20px;
+            height: 20px;
+        }
         span{
             font-size: 13px;
             width: 300px;
@@ -39,6 +46,21 @@
     }
 }
 
+.checkboxLabel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.buttonSubmit {
+    margin-top: 20px;
+}
+
+.checkboxContainer {
+    margin: 20px 0;
+}
 
 @media (max-width:500px) {
     .form{
@@ -54,7 +76,6 @@
             }
             input[type="submit"]{
                 width: 100px;
-                background: #ccc;
                 border: none;
                 border-radius: 10px;
                 font-size: 18px;
