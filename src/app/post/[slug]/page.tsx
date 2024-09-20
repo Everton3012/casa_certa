@@ -2,7 +2,6 @@ import styles from "./styles.module.scss";
 import { PostProps } from "@/utils/types/post.type";
 import { getItemBySlug } from "@/utils/actions/get-data";
 import { Hero } from "@/components/hero";
-import { PhoneCall } from "lucide-react";
 import { Container } from "@/components/container";
 import Image from "next/image";
 import { Metadata } from "next";
@@ -67,10 +66,7 @@ export default async function Page({
     <main>
       <Hero
         heading={objects[0].title}
-        buttonUrl={objects[0].metadata.button.url}
-        buttonTitle={objects[0].metadata.button.title}
         bannerUrl={objects[0].metadata.banner.url}
-        icon={<PhoneCall size={24} color="#fff" />}
       />
 
       <Container>
@@ -80,16 +76,6 @@ export default async function Page({
               {objects[0].metadata.description.title}
             </h1>
             <p>{objects[0].metadata.description.text}</p>
-
-            {objects[0].metadata.description.button_active && (
-              <a
-                href={objects[0].metadata.description.button_url as string}
-                target="_blank"
-                className={styles.link}
-              >
-                {objects[0].metadata.description.button_title}
-              </a>
-            )}
           </article>
           <div className={styles.bannerAbout}>
             <Image
