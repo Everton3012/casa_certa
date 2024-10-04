@@ -13,7 +13,7 @@ export default async function Home() {
   const menu: MenuProps = await getSubMenu();
   return (
     <main>
-      {menu.objects.length > 0 && <Submenu menu={menu} />}
+      {/*menu.objects.length > 0 && <Submenu menu={menu} />*/}
       <Hero
         heading={object.metadata.heading}
         bannerUrl={object.metadata.banner.url}/>

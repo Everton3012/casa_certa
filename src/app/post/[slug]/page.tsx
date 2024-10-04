@@ -15,25 +15,24 @@ export async function generateMetadata({
   try {
     const { objects }: PostProps = await getItemBySlug(slug).catch(() => {
       return {
-        title: "DevMotors - Sua oficina especializada",
-        description: "Oficina de carros em São Paulo",
+        title: "Casa Certa - Sua plataforma de apoio residencial",
+        description: "Sua plataforma de apoio residencial",
       };
     })
 
     return {
-      title: `DevMotors - ${objects[0].title}`,
+      title: `Casa Certa - ${objects[0].title}`,
       description: `${objects[0].metadata.description}`,
       keywords: [
-        "DevMotors",
-        "oficina",
-        "oficina de carros",
-        "carros",
-        "manutenção de carros",
-        "troca de oléo",
-        `${objects[0].title}`
+        "Casa Certa",
+        "Manutenção",
+        "Pintor",
+        "Pintura",
+        "Obra",
+        "Troca de Resistência",
       ],
       openGraph: {
-        title: "DevMotors - Sua oficina especializada",
+        title: "Casa Certa - Sua plataforma de apoio residencial",
         images: [`${objects[0].metadata.banner.url}`],
       },
       robots: {
@@ -50,8 +49,8 @@ export async function generateMetadata({
 
   } catch (error) {
     return {
-      title: "DevMotors - Sua oficina especializada",
-      description: "Oficina de carros em São Paulo",
+      title: "Casa Certa - Sua plataforma de apoio residencial",
+      description: "Sua plataforma de apoio residencial",
     };
   }
 }
@@ -92,7 +91,7 @@ export default async function Page({
         </section>
       </Container>
       <Container>
-        <Footer/>
+        <Footer />
       </Container>
     </main>
   );

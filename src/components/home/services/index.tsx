@@ -1,10 +1,15 @@
+'use client'
+
 import { HomeProps } from "@/utils/types/home.type";
 import styles from "./styles.module.scss";
 import Image from "next/image";
+import { Swiper, SwiperSlide } from 'swiper/react';
+
+import 'swiper/css';
 
 export const Services = ({ object }: HomeProps) => {
   return (
-    <>
+    <div>
       <section className={styles.containerAbout}>
         <article className={styles.innerAbout}>
           <h1 className={styles.title}>Sobre o CasaCerta</h1>
@@ -35,23 +40,29 @@ export const Services = ({ object }: HomeProps) => {
       </section>
       <h2 className={styles.servicesTitle} id="servicos">Quais profissionais eu posso encontrar?</h2>
       <section className={styles.services}>
+
         {object &&
           object?.metadata?.services?.map((service) => (
-            <article key={service?.description} className={styles.service}>
-              <div className={styles.innerService}>
-                <Image
-                  className={styles.imageService}
-                  src={service?.image?.url}
-                  alt={"Imagem do serviço"}
-                  quality={100}
-                  fill={true}
-                  priority
-                />
-              </div>
-              <p>{service?.description}</p>
-            </article>
+
+            
+                <article key={service?.description} className={styles.service}>
+                  <div className={styles.innerService}>
+                    <Image
+                      className={styles.imageService}
+                      src={service?.image?.url}
+                      alt={"Imagem do serviço"}
+                      quality={100}
+                      fill={true}
+                      priority
+                    />
+                  </div>
+                  <p>{service?.description}</p>
+
+                </article>
+             
           ))}
+
       </section>
-    </>
+    </div>
   );
 };
