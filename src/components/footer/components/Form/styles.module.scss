@@ -46,21 +46,13 @@
     }
 }
 
-.checkboxLabel {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-top: 16px;
-}
+
 
 .buttonSubmit {
     margin-top: 20px;
 }
 
-.checkboxContainer {
-    margin: 20px 0;
-}
+
 
 @media (max-width:500px) {
     .form{
@@ -83,4 +75,8 @@
             }
         }
     }
+}
+
+.modal{
+    transform: translate(-50%);
 }

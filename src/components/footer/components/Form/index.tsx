@@ -2,11 +2,16 @@
 import { ChangeEvent, FormEvent, useState } from "react";
 //import emailJs from "@emailjs/browser";
 import styles from "./styles.module.scss";
-import { Mod } from '../Modal/index';
+import Mod from '../Modal/index';
 
 export const Form = () => {
     const [name, setName] = useState<string>();
     const [email, setEmail] = useState<string>();
+    const [modalIsOpen, setIsOpen] = useState(false);
+
+    function abrirModal() {
+        setIsOpen(true);
+    }
 
     const sendEmail = (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
@@ -16,31 +21,9 @@ export const Form = () => {
             return;
         }
 
-        const templeteParams = {
-            to_name: "Everton",
-            from_name: name,
-            "e-mail": email,
-        };
 
-        /*emailJs
-            .send(
-                "service_5qa9p3e",
-                "template_np79dpq",
-                templeteParams,
-                "CQbYt8SsHjakPGjQN"
-            )
-            .then(
-                (res) => {
-                    console.log("Email Enviado", res.status, res.text);
-                    alert("email Enviado com sucesso");
-                    setName("");
-                    setEmail("");
-                    setMsg("");
-                },
-                (err) => {
-                    console.log("Erro: ", err);
-                }
-            );*/
+
+
     };
 
     return (
@@ -61,15 +44,9 @@ export const Form = () => {
                     placeholder="Digite seu E-mail"
                 />
                 <section className={styles.checkboxContainer}>
-                    <span className={styles.checkboxLabel}>
-                        <input type="checkbox" />
-                        <span>Eu aceito os termos e condições, política de <strong>privacidade e cookies</strong></span>
+                    
                         <Mod />
-                    </span>
-                    <span className={styles.checkboxLabel}>
-                        <input type="checkbox" />
-                        <span>Deseja trabalhar conosco?</span>
-                    </span>
+                   
                 </section>
                 <input className={styles.buttonSubmit} type="submit" value="Enviar" />
             </form>
