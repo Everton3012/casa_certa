@@ -14,16 +14,16 @@ export const Footer = () => {
                 </div>
 
                 <h4>Em breve nas Lojas:</h4>
-                <div className={styles.links}>                    
+                <div className={styles.links}>
                     <button className={styles.background}   >
                         <div className={styles.Banner}>
-                            <IoLogoGooglePlaystore size={40} color="white"/>
+                            <IoLogoGooglePlaystore size={40} color="white" />
                             <b>Google Play</b>
                         </div>
                     </button>
                     <button className={styles.background}  >
                         <div className={styles.Banner}>
-                            <FaApple size={40} color="white"/>
+                            <FaApple size={40} color="white" />
                             <b>App Store</b>
                         </div>
                     </button>
