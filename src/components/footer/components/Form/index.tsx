@@ -44,9 +44,7 @@ export const Form = () => {
                     placeholder="Digite seu E-mail"
                 />
                 <section className={styles.checkboxContainer}>
-                    
-                        <Mod />
-                   
+                    <Mod />
                 </section>
                 <input className={styles.buttonSubmit} type="submit" value="Enviar" />
             </form>
