@@ -7,7 +7,7 @@ import { Analytics } from "@vercel/analytics/react"
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Casa Certa - Sua plataforma de apoio residencial",
+  title: "Casa Certa",
   description: "Sua plataforma de apoio residencial",
   keywords: [
     "Casa Certa",
