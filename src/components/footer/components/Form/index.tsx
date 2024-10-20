@@ -35,9 +35,15 @@ export const Form = () => {
     const handleRegister = async (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
 
-        if (name === "" || email === "") return;
+        if (name === "" || email === "") {
+            alert("preencha todos os campos")
+            return;
+        };
 
-        if (policy === false) return;
+        if (policy === false) {
+            alert("não foi possivel enviar os dados pois você não aceitou o termo de uso de dados")
+            return;
+        };
 
         try {
             await addDoc(collection(db, 'users'), {
@@ -47,6 +53,8 @@ export const Form = () => {
                 policy,
                 collaborator
             })
+
+            alert("enviado com sucesso")
 
             setEmail("")
             setName("")
@@ -76,6 +84,7 @@ export const Form = () => {
                     name="email"
                     placeholder="Digite seu E-mail"
                 />
+                
                 <section className={styles.checkboxContainer}>
                     <div>
                         <span className={styles.checkboxLabel}>
