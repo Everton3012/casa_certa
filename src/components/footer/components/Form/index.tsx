@@ -40,10 +40,9 @@ export const Form = () => {
             return;
         };
 
-        if (policy === false) {
-            alert("não foi possivel enviar os dados pois você não aceitou o termo de uso de dados")
-            return;
-        };
+        if (policy === false) return;
+
+        alert("não foi possivel enviar os dados pois você não aceitou o termo de uso de dados")
 
         try {
             await addDoc(collection(db, 'users'), {
@@ -82,7 +81,7 @@ export const Form = () => {
                     name="email"
                     placeholder="Digite seu E-mail"
                 />
-                
+
                 <section className={styles.checkboxContainer}>
                     <div>
                         <span className={styles.checkboxLabel}>
@@ -180,16 +179,6 @@ export const Form = () => {
                                         Entrar em contato conosco através do e-mail [seu e-mail de contato] solicitando a remoção da lista de e-mails.
                                         6. Alterações neste Termo
                                         Reservamo-nos o direito de modificar este termo de uso conforme necessário. Se houver mudanças significativas na forma como utilizamos seus dados para envio de e-mails, você será notificado por meio de e-mail ou anúncio no site.
-
-                                    </p>
-                                    <p>
-                                        7. Contato
-                                        Se você tiver alguma dúvida sobre este termo ou sobre o uso de seus dados para e-mail marketing, entre em contato conosco através de:
-
-                                    </p>
-                                    <p>
-                                        E-mail: [seu e-mail de suporte]
-                                        Telefone: [seu número de telefone]
                                     </p>
                                 </div>
                             </div>
