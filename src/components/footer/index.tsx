@@ -3,7 +3,6 @@ import { Form } from "./components/Form";
 import { IoLogoGooglePlaystore } from "react-icons/io5";
 import { FaApple } from "react-icons/fa";
 
-
 export const Footer = () => {
     return (
         <main id="cadastro" className={styles.main}>
