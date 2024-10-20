@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.scss";
 import { Header } from "@/components/header";
-import { Analytics } from "@vercel/analytics/react"
+import { Analytics } from "@vercel/analytics/react";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -19,7 +19,17 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title: "Casa Certa - Sua plataforma de apoio residencial",
-    images: [`${process.env.NEXT_PUBLIC_URL}/logo.jpg`],
+    description: "Sua plataforma de apoio residencial",
+    images: [`${process.env.NEXT_PUBLIC_URL}/logo.png`],
+    url: process.env.NEXT_PUBLIC_URL,
+    locale: "pt_BR",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Casa Certa - Sua plataforma de apoio residencial",
+    description: "Sua plataforma de apoio residencial",
+    images: [`${process.env.NEXT_PUBLIC_URL}/logo.png`],
   },
   robots: {
     index: true,
@@ -29,8 +39,8 @@ export const metadata: Metadata = {
       index: true,
       follow: true,
       noimageindex: true,
-    }
-  }
+    },
+  },
 };
 
 export default function RootLayout({

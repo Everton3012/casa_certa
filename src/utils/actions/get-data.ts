@@ -56,5 +56,3 @@ export async function getItemBySlug(itemSlug: string) {
         redirect("/");
     }
 }
-
-//https://api.cosmicjs.com/v3/buckets/casacerta-production/objects?pretty=true&query=%7B%22type%22:%22pages%22%7D&limit=10&read_key=HZvrj9Ygk1O3T18RfSgbYqedtGDRIpOiMWf1GAavD2znGNXr7f&depth=1&props=slug,title,
