@@ -19,10 +19,13 @@ export const Form = () => {
         setIsOpen(false);
     }
 
-    const [name, setName] = useState<string>();
-    const [email, setEmail] = useState<string>();
+    const [name, setName] = useState<string>("");
+    const [email, setEmail] = useState<string>("");
     const [policy, setPolicy] = useState<boolean>(false);
     const [collaborator, setCollaborator] = useState<boolean>(false);
+    const [nameMsg, setNameMsg] = useState<string>();
+    const [emailMsg, setEmailMsg] = useState<string>();
+    const [policyMsg, setPolicyMsg] = useState<string>();
 
     function handleChangePolicy(e: ChangeEvent<HTMLInputElement>) {
         setPolicy(e.target.checked);
@@ -35,14 +38,20 @@ export const Form = () => {
     const handleRegister = async (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
 
-        if (name === "" || email === "") {
-            alert("preencha todos os campos")
+        if (policy === false) {
+            setPolicyMsg("aceite a politica de dados")
             return;
         };
 
-        if (policy === false) return;
+        if ( name === "" || name.length < 3 ) {
+            setNameMsg("preencha o seu nome corretamente")
+            return;
+        };
 
-        alert("não foi possivel enviar os dados pois você não aceitou o termo de uso de dados")
+        if (email === "") {
+            setEmailMsg("preencha o seu email corretamente")
+            return;
+        }
 
         try {
             await addDoc(collection(db, 'users'), {
@@ -74,6 +83,7 @@ export const Form = () => {
                     name="name"
                     placeholder="Digite seu Nome"
                 />
+                {nameMsg != "" && (<label className={styles.label}>{nameMsg}</label>)}
                 <input
                     onChange={(e: ChangeEvent<HTMLInputElement>) => setEmail(e.target.value)}
                     value={email}
@@ -81,7 +91,7 @@ export const Form = () => {
                     name="email"
                     placeholder="Digite seu E-mail"
                 />
-
+                {emailMsg != "" && (<label className={styles.label}>{emailMsg}</label>)}
                 <section className={styles.checkboxContainer}>
                     <div>
                         <span className={styles.checkboxLabel}>
@@ -92,7 +102,9 @@ export const Form = () => {
                                 onChange={handleChangePolicy}
                             />
                             <span>Eu aceito os termos e condições, política de <button onClick={abrirModal}><strong>privacidade e cookies</strong></button></span>
+                            
                         </span>
+                        {policyMsg != "" && (<label className={styles.label}>{policyMsg}</label>)}
                         <span className={styles.checkboxLabel}>
                             <input
                                 name="collaborator"
