@@ -24,7 +24,6 @@ export default async function Home() {
           images designed by <a href="https://br.freepik.com/">Freepik</a>
         </p>
       </Container>
-
     </main>
   );
 }
