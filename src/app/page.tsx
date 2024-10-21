@@ -1,14 +1,13 @@
 import { Hero } from "@/components/hero";
 import { Services } from "@/components/home/services";
 import styles from './styles.module.scss'
-import { getDataHome} from "@/utils/actions/get-data";
+import { getDataHome } from "@/utils/actions/get-data";
 import { HomeProps } from "@/utils/types/home.type";
 import { Container } from "@/components/container";
 import { Footer } from "@/components/footer";
 
 export default async function Home() {
   const { object }: HomeProps = await getDataHome();
-
 
   return (
     <main>
