@@ -125,10 +125,10 @@ export default function RootLayout({
   return (
     <html lang="pt-br">
       <body className={inter.className}>
-        <Header />
-        {children}
         <Analytics />
         <GoogleAnalytics gaId="AW-16686416308" />
+        <Header />
+        {children}
       </body>
     </html>
   );
