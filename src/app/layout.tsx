@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import "./globals.scss";
 import { Header } from "@/components/header";
 import { Analytics } from "@vercel/analytics/react";
+import { GoogleAnalytics } from '@next/third-parties/google';
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -127,6 +128,7 @@ export default function RootLayout({
         <Header />
         {children}
         <Analytics />
+        <GoogleAnalytics gaId="AW-16686416308" />
       </body>
     </html>
   );
