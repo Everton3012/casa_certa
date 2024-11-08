@@ -9,7 +9,9 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Casa Certa",
+  title:{ template:"Casa Certa" ,
+    default:"Casa Certa"
+  },
   description: "Sua plataforma definitiva para quem precisa de serviços residenciais de qualidade. Conectamos usuários a uma rede confiável de profissionais qualificados em diversas áreas",
   applicationName: "Casa Certa",
   authors: [
@@ -118,14 +120,15 @@ export const metadata: Metadata = {
     images: [`${process.env.NEXT_PUBLIC_URL}/logo.png`],
   },
   robots: {
-    index: false,
-    follow: false,
-    nocache: false,
+    index: true,
+    follow: true,
+    nocache: true,
     googleBot: {
-      index: false,
-      follow: false,
-      noimageindex: false,
+      index: true,
+      follow: true,
+      noimageindex: true,
     },
+
   },
 };
 
