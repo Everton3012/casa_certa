@@ -111,8 +111,8 @@ export const metadata: Metadata = {
     follow: true,
     nocache: true,
     googleBot: {
-      index: false,
-      follow: false,
+      index: true,
+      follow: true,
       noimageindex: true,
     },
   },
