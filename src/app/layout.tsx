@@ -96,6 +96,12 @@ export const metadata: Metadata = {
     "serviços gerais de manutenção",
     "ajuda com reformas rápidas",
     "reparos em móveis e utensílios",
+    "lauro de freitas",
+    "salvador",
+    "renda extra",
+    "dinheiro rapido",
+    "novo emprego",
+    "empreender"
   ],
   openGraph: {
     title: "Casa Certa - Sua plataforma de apoio residencial",
