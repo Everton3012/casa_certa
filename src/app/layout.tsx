@@ -11,6 +11,11 @@ const inter = Inter({ subsets: ["latin"] });
 export const metadata: Metadata = {
   title: "Casa Certa",
   description: "Sua plataforma definitiva para quem precisa de serviços residenciais de qualidade. Conectamos usuários a uma rede confiável de profissionais qualificados em diversas áreas",
+  applicationName: "Casa Certa",
+  authors: [
+    {name: "Casa Certa"},
+    {url: `${process.env.NEXT_PUBLIC_URL}`}
+  ],
   keywords: [
     "casa",
     "Casa Certa",
