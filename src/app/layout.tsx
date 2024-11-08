@@ -9,14 +9,15 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title:{ template:"Casa Certa" ,
-    default:"Casa Certa"
+  title: {
+    template: "Casa Certa",
+    default: "Casa Certa"
   },
   description: "Sua plataforma definitiva para quem precisa de serviços residenciais de qualidade. Conectamos usuários a uma rede confiável de profissionais qualificados em diversas áreas",
   applicationName: "Casa Certa",
   authors: [
-    {name: "Casa Certa"},
-    {url: `${process.env.NEXT_PUBLIC_URL}`}
+    { name: "Casa Certa" },
+    { url: `${process.env.NEXT_PUBLIC_URL}` }
   ],
   keywords: [
     "casa",
