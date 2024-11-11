@@ -88,6 +88,17 @@ export const Form = () => {
             setDescriptionMsg("preencha com mais detalhes o serviço que precisa");
         }
 
+        setTimeout(() => {
+            setNameMsg("");
+            setEmailMsg("");
+            setTelMsg("");
+            setCepMsg("");
+            setServiceMsg("");
+            setDataMsg("");
+            setDescriptionMsg("")
+            setPolicyMsg("");
+        }, 15000);
+
         try {
             await addDoc(collection(db, 'clientes'), {
                 name,
@@ -124,6 +135,9 @@ export const Form = () => {
             setDataMsg("");
             setDescriptionMsg("")
             setPolicyMsg("");
+
+
+
         } catch (err) {
             console.log(err);
         }
@@ -188,15 +202,15 @@ export const Form = () => {
                     <div style={{ display: 'flex', flexDirection: 'column' }}>
                         <label style={{ textAlign: 'center', width: '100%', color: '#C2C2C2' }} htmlFor="data">Data de início</label>
                         <input
-                                name="data"
-                                list="typeservice"
-                                required
-                                type="datetime-local"
-                                onChange={(e: ChangeEvent<HTMLInputElement>) => setData(e.target.value)}
-                                value={data}
-                                placeholder="a data e hora para o inicio do serviço"
-                            />
-                        </div>
+                            name="data"
+                            list="typeservice"
+                            required
+                            type="datetime-local"
+                            onChange={(e: ChangeEvent<HTMLInputElement>) => setData(e.target.value)}
+                            value={data}
+                            placeholder="a data e hora para o inicio do serviço"
+                        />
+                    </div>
                 </div>
                 <div className={styles.flex}>
                     {serviceMsg != "" && (<label className={styles.label}>{serviceMsg}</label>)}
