@@ -104,7 +104,8 @@ export const metadata: Metadata = {
     "renda extra",
     "dinheiro rapido",
     "novo emprego",
-    "empreender"
+    "empreender",
+    "dinheiro facil"
   ],
   openGraph: {
     title: "Casa Certa - Sua plataforma de apoio residencial",
