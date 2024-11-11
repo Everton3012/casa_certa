@@ -88,7 +88,6 @@ export const Form = () => {
             setDescriptionMsg("preencha com mais detalhes o serviço que precisa");
         }
 
-
         try {
             await addDoc(collection(db, 'clientes'), {
                 name,
@@ -115,17 +114,6 @@ export const Form = () => {
             setData("");
             setDescription("");
             setPolicy(false);
-
-            //validaçoes
-            setNameMsg("");
-            setEmailMsg("");
-            setTelMsg("");
-            setCepMsg("");
-            setServiceMsg("");
-            setDataMsg("");
-            setDescriptionMsg("")
-            setPolicyMsg("");
-
 
 
         } catch (err) {
