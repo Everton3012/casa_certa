@@ -82,11 +82,24 @@ export const Form = () => {
 
         if (data === "") {
             setDataMsg("preencha com a data e horario que nescessita do serviço");
+            return;
         }
 
         if (description === "" || description.length < 30) {
             setDescriptionMsg("preencha com mais detalhes o serviço que precisa");
+            return;
         }
+
+        setTimeout(() => {
+            setNameMsg("");
+            setEmailMsg("");
+            setTelMsg("");
+            setCepMsg("");
+            setServiceMsg("");
+            setDataMsg("");
+            setDescriptionMsg("")
+            setPolicyMsg("");
+        }, 15000);
 
         try {
             await addDoc(collection(db, 'clientes'), {
@@ -114,6 +127,17 @@ export const Form = () => {
             setData("");
             setDescription("");
             setPolicy(false);
+
+            //validaçoes
+            setNameMsg("");
+            setEmailMsg("");
+            setTelMsg("");
+            setCepMsg("");
+            setServiceMsg("");
+            setDataMsg("");
+            setDescriptionMsg("")
+            setPolicyMsg("");
+
 
 
         } catch (err) {
