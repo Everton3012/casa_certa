@@ -114,6 +114,16 @@ export const Form = () => {
             setData("");
             setDescription("");
             setPolicy(false);
+
+            //validaçoes
+            setNameMsg("");
+            setEmailMsg("");
+            setTelMsg("");
+            setCepMsg("");
+            setServiceMsg("");
+            setDataMsg("");
+            setDescriptionMsg("")
+            setPolicyMsg("");
         } catch (err) {
             console.log(err);
         }
