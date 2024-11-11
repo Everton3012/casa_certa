@@ -1,3 +1,0 @@
-modal de altorização
-validação de checkbox
-coleta de dados
