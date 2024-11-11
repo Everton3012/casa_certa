@@ -27,8 +27,9 @@ export const Header = () => {
             <Link href={"/"}>Home</Link>
             <Link href={"/#servicos"}>Profissionais</Link>
             <Link href={"#cadastro"}>Orçamento</Link>
-            <a className={styles.button} href="https://docs.google.com/forms/d/e/1FAIpQLSdqv_wR1hZjcySMWjZEIMZVKXls0wpoDUOn3VJNinPgqzXRDA/viewform">trabalhe conosco</a>
+            
           </nav>
+          <a className={styles.button} href="https://docs.google.com/forms/d/e/1FAIpQLSdqv_wR1hZjcySMWjZEIMZVKXls0wpoDUOn3VJNinPgqzXRDA/viewform">trabalhe conosco</a>
         </div>
       </div>
     </header>
