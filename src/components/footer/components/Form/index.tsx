@@ -90,16 +90,7 @@ export const Form = () => {
             return;
         }
 
-        setTimeout(() => {
-            setNameMsg("");
-            setEmailMsg("");
-            setTelMsg("");
-            setCepMsg("");
-            setServiceMsg("");
-            setDataMsg("");
-            setDescriptionMsg("")
-            setPolicyMsg("");
-        }, 15000);
+        
 
         try {
             await addDoc(collection(db, 'clientes'), {
@@ -144,6 +135,17 @@ export const Form = () => {
             console.log(err);
         }
     };
+
+    setTimeout(() => {
+        setNameMsg("");
+        setEmailMsg("");
+        setTelMsg("");
+        setCepMsg("");
+        setServiceMsg("");
+        setDataMsg("");
+        setDescriptionMsg("");
+        setPolicyMsg("");
+    }, 15000);
 
     return (
         <div className={styles.form}>
