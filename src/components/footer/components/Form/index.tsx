@@ -170,22 +170,23 @@ export const Form = () => {
                         type="text"
                         onChange={(e: ChangeEvent<HTMLInputElement>) => setService(e.target.value)}
                         value={service}
-                        placeholder="Qual profissinal necessita ?"
+                        placeholder="Profissional que precisa"
                     />
                     <datalist className={styles.list} id="typeservice" >
                         <option value="" />
                     </datalist>
-                    <label htmlFor="data"> Data de incio:
+                    <div style={{ display: 'flex', flexDirection: 'column' }}>
+                        <label style={{ textAlign: 'center', width: '100%', color: '#C2C2C2' }} htmlFor="data">Data de início</label>
                         <input
-                            name="data"
-                            list="typeservice"
-                            required
-                            type="datetime-local"
-                            onChange={(e: ChangeEvent<HTMLInputElement>) => setData(e.target.value)}
-                            value={data}
-                            placeholder="a data e hora para o inicio do serviço"
-                        />
-                    </label>
+                                name="data"
+                                list="typeservice"
+                                required
+                                type="datetime-local"
+                                onChange={(e: ChangeEvent<HTMLInputElement>) => setData(e.target.value)}
+                                value={data}
+                                placeholder="a data e hora para o inicio do serviço"
+                            />
+                        </div>
                 </div>
                 <div className={styles.flex}>
                     {serviceMsg != "" && (<label className={styles.label}>{serviceMsg}</label>)}
@@ -239,7 +240,6 @@ export const Form = () => {
                                 }
                             }}
                             isOpen={modalIsOpen}
-                            onRequestClose={fecharModal}
                             contentLabel="Modal de exemplo"
                         >
                             <div >
