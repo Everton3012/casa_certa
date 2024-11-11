@@ -26,7 +26,8 @@ export const Header = () => {
           <nav className={styles.nav}>
             <Link href={"/"}>Home</Link>
             <Link href={"/#servicos"}>Profissionais</Link>
-            <Link href={"#cadastro"}>Cadastro</Link>
+            <Link href={"#cadastro"}>Orçamento</Link>
+            <a className={styles.button} href="https://docs.google.com/forms/d/e/1FAIpQLSdqv_wR1hZjcySMWjZEIMZVKXls0wpoDUOn3VJNinPgqzXRDA/viewform">trabalhe conosco</a>
           </nav>
         </div>
       </div>

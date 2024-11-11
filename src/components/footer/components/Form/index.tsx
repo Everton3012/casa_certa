@@ -21,53 +21,99 @@ export const Form = () => {
 
     const [name, setName] = useState<string>("");
     const [email, setEmail] = useState<string>("");
+    const [tel, setTel] = useState<string>("");
+    const [isWhatsApp, setIsWhatsApp] = useState<boolean>(false);
+    const [description, setDescription] = useState<string>("");
+    const [cep, setCep] = useState<string>("");
+    const [data, setData] = useState<string>("");
+    const [service, setService] = useState<string>("");
     const [policy, setPolicy] = useState<boolean>(false);
-    const [collaborator, setCollaborator] = useState<boolean>(false);
+
+    //validações
     const [nameMsg, setNameMsg] = useState<string>();
     const [emailMsg, setEmailMsg] = useState<string>();
+    const [telMsg, setTelMsg] = useState<string>();
+    const [cepMsg, setCepMsg] = useState<string>();
+    const [serviceMsg, setServiceMsg] = useState<string>();
+    const [descriptionMsg, setDescriptionMsg] = useState<string>("");
+    const [dataMsg, setDataMsg] = useState<string>("");
     const [policyMsg, setPolicyMsg] = useState<string>();
 
     function handleChangePolicy(e: ChangeEvent<HTMLInputElement>) {
         setPolicy(e.target.checked);
     }
 
-    function handleChangeCollaborator(e: ChangeEvent<HTMLInputElement>) {
-        setCollaborator(e.target.checked);
+    function handleChangeWhatsapp(e: ChangeEvent<HTMLInputElement>) {
+        setIsWhatsApp(e.target.checked);
     }
 
     const handleRegister = async (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
 
         if (policy === false) {
-            setPolicyMsg("aceite a politica de dados")
+            setPolicyMsg("aceite a politica de dados");
             return;
         };
 
-        if ( name === "" || name.length < 3 ) {
-            setNameMsg("preencha o seu nome corretamente")
+        if (name === "" || name.length <= 3) {
+            setNameMsg("preencha o seu nome corretamente");
             return;
         };
 
         if (email === "") {
-            setEmailMsg("preencha o seu email corretamente")
+            setEmailMsg("preencha o seu email corretamente");
             return;
         }
 
+        if (tel === "" || tel.length != 11) {
+            setTelMsg("preencha o numero de telefone com o DDD");
+            return;
+        }
+
+        if (cep === "" || cep.length != 8) {
+            setCepMsg("preencha com os 8 digitos do seu cep");
+            return;
+        }
+
+        if (service === "") {
+            setServiceMsg("preencha com o tipo de profissional que precisa");
+            return;
+        }
+
+        if (data === "") {
+            setDataMsg("preencha com a data e horario que nescessita do serviço");
+        }
+
+        if (description === "" || description.length < 30) {
+            setDescriptionMsg("preencha com mais detalhes o serviço que precisa");
+        }
+
         try {
-            await addDoc(collection(db, 'users'), {
+            await addDoc(collection(db, 'clientes'), {
                 name,
                 email,
+                tel,
+                cep,
+                service,
+                data,
+                description,
                 created: new Date(),
                 policy,
-                collaborator
+                isWhatsApp,
+
             })
 
             alert("enviado com sucesso")
 
-            setEmail("")
-            setName("")
-            setPolicy(false)
-            setCollaborator(false)
+            setEmail("");
+            setName("");
+            setTel("");
+            setIsWhatsApp(false);
+            setService("");
+            setCep("");
+            setData("");
+            setDescription("");
+            setPolicy(false);
         } catch (err) {
             console.log(err);
         }
@@ -80,6 +126,7 @@ export const Form = () => {
                     onChange={(e: ChangeEvent<HTMLInputElement>) => setName(e.target.value)}
                     value={name}
                     type="text"
+                    required
                     name="name"
                     placeholder="Digite seu Nome"
                 />
@@ -88,31 +135,91 @@ export const Form = () => {
                     onChange={(e: ChangeEvent<HTMLInputElement>) => setEmail(e.target.value)}
                     value={email}
                     type="email"
+                    required
                     name="email"
                     placeholder="Digite seu E-mail"
                 />
                 {emailMsg != "" && (<label className={styles.label}>{emailMsg}</label>)}
+                <div className={styles.flex}>
+                    <input
+                        onChange={(e: ChangeEvent<HTMLInputElement>) => setTel(e.target.value)}
+                        value={tel}
+                        type="tel"
+                        required
+                        name="tel"
+                        placeholder="Digite seu Telefone"
+                    />
+
+                    <input
+                        onChange={(e: ChangeEvent<HTMLInputElement>) => setCep(e.target.value)}
+                        value={cep}
+                        type="text"
+                        required
+                        name="cep"
+                        placeholder="CEP"
+                    />
+                </div>
+                <div className={styles.flex}>
+                    {telMsg != "" && (<label className={styles.label}>{telMsg}</label>)}
+                    {cepMsg != "" && (<label className={styles.label}>{cepMsg}</label>)}
+                </div>
+                <div className={styles.flex}>
+                    <input
+                        list="typeservice"
+                        required
+                        type="text"
+                        onChange={(e: ChangeEvent<HTMLInputElement>) => setService(e.target.value)}
+                        value={service}
+                        placeholder="Qual profissinal necessita ?"
+                    />
+                    <datalist className={styles.list} id="typeservice" >
+                        <option value="" />
+                    </datalist>
+                    <label htmlFor="data"> Data de incio:
+                        <input
+                            name="data"
+                            list="typeservice"
+                            required
+                            type="datetime-local"
+                            onChange={(e: ChangeEvent<HTMLInputElement>) => setData(e.target.value)}
+                            value={data}
+                            placeholder="a data e hora para o inicio do serviço"
+                        />
+                    </label>
+                </div>
+                <div className={styles.flex}>
+                    {serviceMsg != "" && (<label className={styles.label}>{serviceMsg}</label>)}
+                    {dataMsg != "" && (<label className={styles.label}>{dataMsg}</label>)}
+                </div>
+                <textarea
+                    required
+                    onChange={(e: ChangeEvent<HTMLTextAreaElement>) => setDescription(e.target.value)}
+                    value={description}
+                    placeholder="Descreva detalhadamente o tipo de serviço que precisa"
+                />
+                {descriptionMsg != "" && (<label className={styles.label}>{descriptionMsg}</label>)}
                 <section className={styles.checkboxContainer}>
                     <div>
                         <span className={styles.checkboxLabel}>
                             <input
                                 name="policy"
                                 checked={policy}
+                                required
                                 type="checkbox"
                                 onChange={handleChangePolicy}
                             />
                             <span>Eu aceito os termos e condições, política de <button onClick={abrirModal}><strong>privacidade e cookies</strong></button></span>
-                            
+
                         </span>
                         {policyMsg != "" && (<label className={styles.label}>{policyMsg}</label>)}
                         <span className={styles.checkboxLabel}>
                             <input
-                                name="collaborator"
-                                checked={collaborator}
+                                name="isWhatsApp"
+                                checked={isWhatsApp}
                                 type="checkbox"
-                                onChange={handleChangeCollaborator}
+                                onChange={handleChangeWhatsapp}
                             />
-                            <span>Deseja trabalhar conosco?</span>
+                            <span>Seu contato é WhatsApp?</span>
                         </span>
                         <Modal
                             style={{
@@ -143,54 +250,83 @@ export const Form = () => {
 
                                 <div>
                                     <p>
-                                        Termo de Autorização para Envio de E-mail Marketing
-                                        Última atualização: 18 de outubro de 2024
+                                        TERMO DE CONSENTIMENTO PARA COLETA E ARMAZENAMENTO DE DADOS PESSOAIS
+                                        Última atualização: 11 de novembro de 2024
                                     </p>
-                                    <p>Ao se cadastrar em nosso site, você autoriza o uso dos seus dados pessoais para o envio de comunicações de marketing. Este termo explica como utilizaremos suas informações para essa finalidade e seus direitos em relação ao uso dos dados.
+                                    <p>
+                                        A Casa Certa respeita sua privacidade e se compromete a proteger os dados pessoais fornecidos. Este Termo de Consentimento explica como seus dados serão coletados, utilizados e armazenados durante o processo de cadastro em nosso site. Ao fornecer suas informações, você concorda com os termos aqui descritos.
+
                                     </p>
                                     <p>
                                         1. Coleta de Dados Pessoais
-                                        Durante o cadastro em nossa plataforma, coletamos os seguintes dados pessoais para o envio de e-mails de marketing:
+                                        No momento do cadastro, coletaremos os seguintes dados pessoais:
 
                                     </p>
                                     <p>
                                         Nome completo
                                         E-mail
-                                        Esses dados serão utilizados exclusivamente para as finalidades descritas abaixo e não serão compartilhados com terceiros sem o seu consentimento, exceto conforme exigido por lei.
+                                        Telefone
+                                        CEP (Código de Endereçamento Postal)
+                                        Esses dados são necessários para que possamos prestar nossos serviços de forma adequada e personalizada
 
 
                                     </p>
                                     <p>
-                                        2. Finalidade do Envio de E-mail Marketing
-                                        Os dados fornecidos serão utilizados para:
+                                        2. Finalidade da Coleta de Dados
+                                        Os dados fornecidos serão utilizados para as seguintes finalidades:
+
 
                                     </p>
                                     <p>
-                                        Enviar newsletters e atualizações sobre o lançamento da plataforma;
-                                        Comunicar promoções, ofertas especiais e novidades relacionadas aos nossos produtos e serviços;
-                                        Manter você informado sobre eventos, funcionalidades e outras iniciativas da plataforma.
+                                        Processar e validar o seu cadastro.
+                                        Entrar em contato para informar sobre nossos produtos, serviços ou atualizações importantes.
+                                        Personalizar a experiência no site ou plataforma.
+                                        Cumprir com as obrigações legais e regulatórias (caso necessário).
+
 
                                     </p>
                                     <p>
-                                        3. Frequência dos E-mails
-                                        Os e-mails de marketing serão enviados de forma periódica, respeitando a frequência adequada para manter você informado sem causar incômodos excessivos. Você poderá ajustar suas preferências ou cancelar o recebimento a qualquer momento (veja a seção 5).
+                                        3. Compartilhamento de Dados
+                                        Os seus dados pessoais não serão vendidos, trocados ou transferidos para terceiros sem o seu consentimento, exceto quando necessário para o cumprimento de obrigações legais ou regulatórias. Os dados poderão ser compartilhados com parceiros ou prestadores de serviços em casos específicos, como:
 
                                     </p>
                                     <p>
-                                        4. Armazenamento e Proteção dos Dados
-                                        Os dados fornecidos serão armazenados de maneira segura e utilizados apenas enquanto forem necessários para o envio de comunicações de marketing, ou até que você opte por cancelar sua inscrição nas comunicações.
+                                        Empresas de logística para entrega de produtos (se aplicável).
+                                        Processadores de pagamento para transações financeiras (se aplicável).
+
 
                                     </p>
                                     <p>
-                                        5. Direito de Cancelamento
-                                        Você pode, a qualquer momento, optar por não receber mais nossos e-mails de marketing. Para isso, basta:
+                                        4. Segurança dos Dados
+                                        Implementamos medidas de segurança técnicas e organizacionais para proteger os dados pessoais contra acessos não autorizados, uso indevido ou alteração não autorizada.
+
 
                                     </p>
                                     <p>
-                                        Clicar no link de "Cancelar Inscrição" disponível em todos os e-mails de marketing que enviarmos; ou
-                                        Entrar em contato conosco através do e-mail [seu e-mail de contato] solicitando a remoção da lista de e-mails.
-                                        6. Alterações neste Termo
-                                        Reservamo-nos o direito de modificar este termo de uso conforme necessário. Se houver mudanças significativas na forma como utilizamos seus dados para envio de e-mails, você será notificado por meio de e-mail ou anúncio no site.
+                                        5. Direitos do Titular dos Dados
+                                        De acordo com a Lei Geral de Proteção de Dados Pessoais (LGPD), você tem os seguintes direitos sobre os seus dados pessoais:
+
+                                    </p>
+                                    <p>
+                                        Acesso: Você pode solicitar a qualquer momento acesso aos seus dados pessoais que estão armazenados em nosso sistema.
+                                        Correção: Você pode corrigir ou atualizar seus dados pessoais, caso eles estejam incorretos ou desatualizados.
+                                        Exclusão: Você pode solicitar a exclusão de seus dados pessoais, salvo nas hipóteses em que a manutenção dos dados for obrigatória por obrigação legal ou contratual.
+                                        Revogação do Consentimento: Você pode revogar o seu consentimento a qualquer momento, sem prejuízo do tratamento realizado até a data da revogação.
+                                        Para exercer seus direitos, entre em contato conosco por meio do e-mail
+                                    </p>
+                                    <p>
+
+                                        6. Prazo de Armazenamento
+                                        Seus dados pessoais serão armazenados por tempo indeterminado, enquanto forem necessários para a execução das finalidades descritas neste Termo, ou até que você solicite a exclusão, conforme as condições previstas pela LGPD.
+                                    </p>
+                                    <p>
+                                        7. Consentimento
+                                        Ao clicar em "Aceitar" ou concluir seu cadastro, você está expressamente consentindo com a coleta, utilização e armazenamento dos seus dados pessoais conforme os termos deste documento. Se você não concordar com as condições aqui apresentadas, não será possível concluir o cadastro ou utilizar nossos serviços.
+
+                                    </p>
+                                    <p>
+                                        8. Alterações no Termo
+                                        Este Termo de Consentimento poderá ser alterado a qualquer momento. Alterações substanciais serão comunicadas a você por e-mail ou outros meios adequados. Recomendamos que você revise este termo periodicamente.
                                     </p>
                                 </div>
                             </div>

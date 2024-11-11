@@ -6,7 +6,7 @@ import { FaApple } from "react-icons/fa";
 export const Footer = () => {
     return (
         <main id="cadastro" className={styles.main}>
-            <h3>Gostaria de ficar por dentro do lançamento?</h3>
+            <h3>Peça um orçamento:</h3>
             <footer id="contato" className={styles.footer}>
                 <div className={styles.form}>
                     <Form />

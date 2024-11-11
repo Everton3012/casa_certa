@@ -60,11 +60,21 @@
     }
 }
 
-@media (min-width: 550px) {
+
+a.button{
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+@media (min-width: 700px) {
+    
     .content {
         display: flex;
         align-items: center;
         justify-content: space-between;
         height: 64px;
     }
+
+    
 }
