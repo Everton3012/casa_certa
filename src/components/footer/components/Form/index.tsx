@@ -51,42 +51,43 @@ export const Form = () => {
         e.preventDefault();
 
         if (policy === false) {
-            setPolicyMsg("aceite a politica de dados");
+            setPolicyMsg("Aceite a politica de dados");
             return;
         };
 
         if (name === "" || name.length <= 3) {
-            setNameMsg("preencha o seu nome corretamente");
+            setNameMsg("Preencha o seu nome corretamente");
             return;
         };
 
         if (email === "") {
-            setEmailMsg("preencha o seu email corretamente");
+            setEmailMsg("Preencha o seu email corretamente");
             return;
         }
 
         if (tel === "" || tel.length != 11) {
-            setTelMsg("preencha o numero de telefone com o DDD");
+            setTelMsg("Preencha o numero de telefone com o DDD");
             return;
         }
 
-        if (cep === "" || cep.length != 8) {
-            setCepMsg("preencha com os 8 digitos do seu cep");
+        const cepPattern = /^\d{5}-?\d{3}$/;
+        if (!cepPattern.test(cep)) {
+            setCepMsg("Preencha com um CEP válido no formato 41412-260");
             return;
         }
 
         if (service === "") {
-            setServiceMsg("preencha com o tipo de profissional que precisa");
+            setServiceMsg("Preencha com o tipo de profissional que precisa");
             return;
         }
 
         if (data === "") {
-            setDataMsg("preencha com a data e horario que nescessita do serviço");
+            setDataMsg("Preencha com a data e horario que nescessita do serviço");
             return;
         }
 
         if (description === "" || description.length < 30) {
-            setDescriptionMsg("preencha com mais detalhes o serviço que precisa");
+            setDescriptionMsg("Preencha com mais detalhes o serviço que precisa");
             return;
         }
 
@@ -145,7 +146,7 @@ export const Form = () => {
         setDataMsg("");
         setDescriptionMsg("");
         setPolicyMsg("");
-    }, 15000);
+    }, 1000000);
 
     return (
         <div className={styles.form}>
