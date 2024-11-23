@@ -2,6 +2,7 @@
 import { ChangeEvent, FormEvent, useState } from "react";
 import styles from "./styles.module.scss";
 import Modal from 'react-modal';
+import InputMask from 'react-input-mask';
 
 import { db } from "@/services/firebaseConection";
 
@@ -86,12 +87,17 @@ export const Form = () => {
             return;
         }
 
-        if (description === "" || description.length < 30) {
-            setDescriptionMsg("Preencha com mais detalhes o serviço que precisa");
+        const [datePart, timePart] = data.split(' ');
+        const [day, month, year] = datePart.split('/');
+        const [hours, minutes] = timePart.split(':');
+        const selectedDate = new Date(Number(year), Number(month) - 1, Number(day), Number(hours), Number(minutes));
+        const currentDate = new Date();
+        const threeHoursFromNow = new Date(currentDate.getTime() + 3 * 60 * 60 * 1000);
+
+        if (selectedDate < threeHoursFromNow) {
+            setDataMsg("A data e hora devem ser pelo menos 3 horas a partir do momento atual");
             return;
         }
-
-        
 
         try {
             await addDoc(collection(db, 'clientes'), {
@@ -205,16 +211,14 @@ export const Form = () => {
                         <option value="" />
                     </datalist>
                     <div style={{ display: 'flex', flexDirection: 'column' }}>
-                        <label style={{ textAlign: 'center', width: '100%', color: '#C2C2C2' }} htmlFor="data">Data de início</label>
-                        <input
-                            name="data"
-                            list="typeservice"
-                            required
-                            type="datetime-local"
-                            onChange={(e: ChangeEvent<HTMLInputElement>) => setData(e.target.value)}
+                        <InputMask
+                            mask="99/99/9999 99:99"
                             value={data}
-                            placeholder="a data e hora para o inicio do serviço"
-                        />
+                            onChange={(e) => setData(e.target.value)}
+                            placeholder="Data de início"
+                        >
+                            {(inputProps) => <input {...inputProps} type="text" required />}
+                        </InputMask>
                     </div>
                 </div>
                 <div className={styles.flex}>
@@ -222,7 +226,6 @@ export const Form = () => {
                     {dataMsg != "" && (<label className={styles.label}>{dataMsg}</label>)}
                 </div>
                 <textarea
-                    required
                     onChange={(e: ChangeEvent<HTMLTextAreaElement>) => setDescription(e.target.value)}
                     value={description}
                     placeholder="Descreva detalhadamente o tipo de serviço que precisa"
