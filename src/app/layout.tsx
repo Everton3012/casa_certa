@@ -107,7 +107,10 @@ export const metadata: Metadata = {
     "empreender",
     "dinheiro facil",
     "engenheiro",
-    "camaçari"
+    "camaçari",
+    "itinga",
+    "portão",
+    "centro"
   ],
   openGraph: {
     title: "Casa Certa - Sua plataforma de apoio residencial",
