@@ -26,10 +26,10 @@ export const Header = () => {
           <nav className={styles.nav}>
             <Link href={"/"}>Home</Link>
             <Link href={"/#servicos"}>Profissionais</Link>
-            <Link href={"#contato"}>Orçamento</Link>
+            <Link target="_blank" href={"https://api.whatsapp.com/send?phone=5571991264179"}>Orçamento</Link>
             
           </nav>
-          <a className={styles.button} href="https://docs.google.com/forms/d/e/1FAIpQLSdqv_wR1hZjcySMWjZEIMZVKXls0wpoDUOn3VJNinPgqzXRDA/viewform">trabalhe conosco</a>
+          <a target="_blank" className={styles.button} href="https://docs.google.com/forms/d/e/1FAIpQLSdqv_wR1hZjcySMWjZEIMZVKXls0wpoDUOn3VJNinPgqzXRDA/viewform">trabalhe conosco</a>
         </div>
       </div>
     </header>

@@ -12,8 +12,10 @@
     color: #fff;
     border-radius: 10px;
     text-align: left;
-    &::hover{
-        opacity: 0.6;
+    transition: all 0.4s;
+    &:hover{
+        opacity: 0.85;
+        transform: scale(1.05);
     }
     p{
         margin-top: 5px;
