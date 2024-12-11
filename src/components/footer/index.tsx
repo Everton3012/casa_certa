@@ -6,11 +6,13 @@ import { FaApple } from "react-icons/fa";
 export const Footer = () => {
     return (
         <main id="cadastro" className={styles.main}>
-            <h3>Peça um orçamento:</h3>
-            <footer id="contato" className={styles.footer}>
+          {/*  <h3>Peça um orçamento:</h3> */}
+            <footer  className={styles.footer}>
+                {/*
                 <div className={styles.form}>
                     <Form />
                 </div>
+                */}
 
                 <h4>Em breve nas Lojas:</h4>
                 <div className={styles.links}>
@@ -25,7 +27,7 @@ export const Footer = () => {
                             <FaApple size={40} color="white" />
                             <b>App Store</b>
                         </div>
-                    </button>
+                    </button>           
                 </div>
             </footer>
         </main>

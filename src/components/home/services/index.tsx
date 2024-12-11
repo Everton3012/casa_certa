@@ -6,10 +6,11 @@ import Image from "next/image";
 import { Swiper, SwiperSlide } from 'swiper/react';
 
 import 'swiper/css';
+import LinkWhats from '../components/Link';
 
 export const Services = ({ object }: HomeProps) => {
   return (
-    <div>
+    <div id="contato" >
       <section className={styles.containerAbout}>
         <article className={styles.innerAbout}>
           <h1 className={styles.title}>Sobre o CasaCerta</h1>
@@ -24,6 +25,9 @@ export const Services = ({ object }: HomeProps) => {
           <p>
             Seja para consertos rápidos, reformas complexas ou projetos de design, o CasaCerta está aqui para ajudar você a cuidar da sua casa com tranquilidade. Confiança e qualidade são os pilares do nosso serviço, e estamos comprometidos em oferecer a melhor experiência para clientes e profissionais.
           </p>
+          <div className={styles.link}>
+          <LinkWhats />
+          </div>
           {/* <p>{object?.metadata?.about?.description}</p> */}
         </article>
         <div className={styles.bannerAbout}>
@@ -37,6 +41,7 @@ export const Services = ({ object }: HomeProps) => {
             priority
           />
         </div>
+       
       </section>
       <h2 className={styles.servicesTitle} id="servicos">Quais profissionais eu posso encontrar?</h2>
       <section className={styles.services}>
