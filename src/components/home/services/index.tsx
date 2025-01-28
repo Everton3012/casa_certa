@@ -3,10 +3,13 @@
 import { HomeProps } from "@/utils/types/home.type";
 import styles from "./styles.module.scss";
 import Image from "next/image";
-import { Swiper, SwiperSlide } from 'swiper/react';
 
-import 'swiper/css';
+
+
 import LinkWhats from '../components/Link';
+import { Swiper, SwiperSlide } from "swiper/react";
+import 'swiper/css'
+import { Autoplay, Pagination } from "swiper/modules";
 
 export const Services = ({ object }: HomeProps) => {
   return (
@@ -26,7 +29,7 @@ export const Services = ({ object }: HomeProps) => {
             Seja para consertos rápidos, reformas complexas ou projetos de design, o CasaCerta está aqui para ajudar você a cuidar da sua casa com tranquilidade. Confiança e qualidade são os pilares do nosso serviço, e estamos comprometidos em oferecer a melhor experiência para clientes e profissionais.
           </p>
           <div className={styles.link}>
-          <LinkWhats />
+            <LinkWhats />
           </div>
           {/* <p>{object?.metadata?.about?.description}</p> */}
         </article>
@@ -41,15 +44,41 @@ export const Services = ({ object }: HomeProps) => {
             priority
           />
         </div>
-       
+
       </section>
       <h2 className={styles.servicesTitle} id="servicos">Quais profissionais eu posso encontrar?</h2>
       <section className={styles.services}>
+        <Swiper
+  
+          pagination={{
+            clickable: true,
+          }}
+          breakpoints={{
+            640: {
+              slidesPerView: 1,
+          
+            },
+            768: {
+              slidesPerView: 2,
+          
+            },
+            1024: {
+              slidesPerView: 4,
+              
+            },
+          }}
+          modules={[Pagination, Autoplay]}
+          autoplay={{
+            delay: 3000,
+            disableOnInteraction: false,
+          }}
+          loop
+        >
 
-        {object &&
-          object?.metadata?.services?.map((service) => (
+          {object &&
+            object?.metadata?.services?.map((service) => (
 
-            
+              <SwiperSlide>
                 <article key={service?.description} className={styles.service}>
                   <div className={styles.innerService}>
                     <Image
@@ -64,8 +93,11 @@ export const Services = ({ object }: HomeProps) => {
                   <p>{service?.description}</p>
 
                 </article>
-             
-          ))}
+              </SwiperSlide>
+
+            ))}
+
+        </Swiper>
 
       </section>
     </div>
