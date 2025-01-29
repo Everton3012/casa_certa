@@ -13,7 +13,6 @@
     "@vercel/analytics": "^1.3.2",
     "@vercel/speed-insights": "^1.0.14",
     "firebase": "^10.14.1",
-    "keen-slider": "^6.8.6",
     "lucide-react": "^0.379.0",
     "next": "^14.2.13",
     "react": "^18",
