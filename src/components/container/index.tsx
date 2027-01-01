@@ -1,6 +1,9 @@
 import { ReactNode } from "react";
-import styles from "./styles.module.scss";
 
-export const Container = ({ children }: { children: ReactNode }) => {
-  return <div className={styles.container}>{children}</div>;
-};
+export function Container({ children }: { children: ReactNode }) {
+  return (
+    <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      {children}
+    </div>
+  );
+}

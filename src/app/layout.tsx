@@ -1,141 +1,76 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
-import "./globals.scss";
+import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import "./globals.css";
 import { Header } from "@/components/header";
-import { Analytics } from "@vercel/analytics/react";
-import { GoogleAnalytics } from '@next/third-parties/google';
+import { Analytics } from "@vercel/analytics/next";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { Providers } from "@/components/providers";
 
-const inter = Inter({ subsets: ["latin"] });
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-jakarta",
+  display: "swap",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const jetbrains = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains",
+  display: "swap",
+});
+
+const siteUrl = process.env.NEXT_PUBLIC_URL || "http://localhost:3000";
+
+const themeInitScript = `
+(function() {
+  try {
+    var saved = localStorage.getItem('casacerta.theme');
+    if (saved === 'light') {
+      document.documentElement.classList.remove('dark');
+    } else {
+      document.documentElement.classList.add('dark');
+    }
+  } catch (e) {
+    document.documentElement.classList.add('dark');
+  }
+})();
+`;
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
-    template: "Casa Certa",
-    default: "Casa Certa"
+    template: "%s | Casa Certa",
+    default: "Casa Certa — Contratação Formal de Serviços Residenciais e Prediais",
   },
-  description: "Sua plataforma definitiva para quem precisa de serviços residenciais de qualidade. Conectamos usuários a uma rede confiável de profissionais qualificados em diversas áreas",
+  description:
+    "Publique o escopo, compare propostas fechadas de profissionais autônomos e empresas com equipe gerenciada, acompanhe a execução em tempo real e avalie com transparência.",
   applicationName: "Casa Certa",
-  authors: [
-    { name: "Casa Certa" },
-    { url: `${process.env.NEXT_PUBLIC_URL}` }
-  ],
-  keywords: [
-    "casa",
-    "Casa Certa",
-    "Manutenção",
-    "Pintor",
-    "Pintura",
-    "Obra",
-    "Troca de Resistência",
-    "montador",
-    "eletricista",
-    "Encanador",
-    "Pedreiro",
-    "Montador de moveis",
-    "carpiteiro",
-    "Instalador de equipamentos",
-    "Técnico",
-    "ajudante",
-    "Marido de aluguel",
-    "Serviços de maridão",
-    "Reparos domésticos",
-    "Assistência para casa",
-    "Consertos rápidos",
-    "Manutenção de casa",
-    "Trabalhos domésticos",
-    "Marido de aluguel",
-    "Montagem de móveis",
-    "Reformas pequenas",
-    "Serviços de handyman",
-    "Reparos em geral",
-    "Pintura e reparo",
-    "Instalação de eletrodomésticos",
-    "Troca de torneiras",
-    "Reparo de encanamento",
-    "Instalação de prateleiras",
-    "Marido de aluguel barato", "Trabalhos de jardinagem",
-    "Serviços rápidos para casa",
-    "assistência para pequenos consertos",
-    "reparo de eletrodomésticos",
-    "ajuda para montar móveis",
-    "manutenção de encanamento",
-    "pintura e reparos rápidos",
-    "consertos domésticos São Paulo",
-    "serviço de maridão para reformas",
-    "trabalhos domésticos rápidos",
-    "colocação de cortinas e persianas",
-    "instalação de lustres e luminárias",
-    "ajuda para pequenos serviços",
-    "marido de aluguel perto de mim",
-    "reparos rápidos para casa",
-    "ajuda para pequenos reparos",
-    "serviço de handyman São Paulo",
-    "serviços gerais para casa",
-    "ajuda para manutenção residencial",
-    "consertos rápidos e eficientes",
-    "reparos de emergência",
-    "montagem de móveis com segurança",
-    "consertos de hidráulica e elétrica",
-    "ajuda para serviços domésticos diversos",
-    "consertos de pintura e acabamento",
-    "manutenção de eletrodomésticos",
-    "ajuda para instalação de armários",
-    "reparo de pisos e azulejos",
-    "serviços de handyman em casa",
-    "marido de aluguel urgente",
-    "trabalhos rápidos de maridão",
-    "reparo de portas e janelas",
-    "instalação de prateleiras e estantes",
-    "ajuda para reparos elétricos",
-    "montagem de móveis planejados",
-    "serviço de maridão barato",
-    "consertos para banheiro e cozinha",
-    "reparos de pintura e reformas",
-    "ajuda para pequenos consertos domésticos",
-    "serviços de maridão para condomínios",
-    "marido de aluguel para apartamento",
-    "ajuda para mudanças e transporte",
-    "trabalhos de carpintaria e marcenaria",
-    "serviços gerais de manutenção",
-    "ajuda com reformas rápidas",
-    "reparos em móveis e utensílios",
-    "lauro de freitas",
-    "salvador",
-    "renda extra",
-    "dinheiro rapido",
-    "novo emprego",
-    "empreender",
-    "dinheiro facil",
-    "engenheiro",
-    "camaçari",
-    "itinga",
-    "portão",
-    "centro"
-  ],
+  authors: [{ name: "Casa Certa", url: siteUrl }],
   openGraph: {
-    title: "Casa Certa - Sua plataforma de apoio residencial",
-    description: "Sua plataforma definitiva para quem precisa de serviços residenciais de qualidade. \nConectamos usuários a uma rede confiável de profissionais qualificados em diversas áreas",
-    images: [`${process.env.NEXT_PUBLIC_URL}/logo.png`],
-    url: process.env.NEXT_PUBLIC_URL,
+    title: "Casa Certa — Contrate para sua casa com a seriedade de um contrato",
+    description:
+      "Autônomos e empresas verificadas com propostas estruturadas, atribuição oficial de técnicos e histórico preservado.",
+    images: ["/logo.png"],
+    url: siteUrl,
     locale: "pt_BR",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Casa Certa - Sua plataforma de apoio residencial",
-    description: "Sua plataforma definitiva para quem precisa de serviços residenciais de qualidade. \nConectamos usuários a uma rede confiável de profissionais qualificados em diversas áreas",
-    images: [`${process.env.NEXT_PUBLIC_URL}/logo.png`],
+    title: "Casa Certa — Contratação Formal de Serviços Residenciais",
+    description:
+      "Compare propostas fechadas de autônomos e empresas verificadas, acompanhe a execução e avalie com transparência.",
+    images: ["/logo.png"],
   },
   robots: {
     index: true,
     follow: true,
-    nocache: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      noimageindex: true,
-    },
-
   },
 };
 
@@ -145,13 +80,22 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-br">
-      <body className={inter.className}>
+    <html
+      lang="pt-BR"
+      className={`dark ${jakarta.variable} ${inter.variable} ${jetbrains.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body className="min-h-screen bg-stone-50 font-sans text-zinc-900 dark:bg-obsidian-950 dark:text-zinc-100">
         <Analytics />
         <GoogleAnalytics gaId="AW-16686416308" />
         <SpeedInsights />
-        <Header />
-        {children}
+        <Providers>
+          <Header />
+          {children}
+        </Providers>
       </body>
     </html>
   );

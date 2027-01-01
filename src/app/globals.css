@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+
+  /* Obsidian Blueprint (Dark Surfaces) */
+  --color-obsidian-950: #0b0d11;
+  --color-obsidian-900: #12151c;
+  --color-obsidian-850: #181c26;
+  --color-obsidian-800: #232936;
+  --color-obsidian-700: #323a4b;
+
+  /* Warm Alabaster Stone (Light Surfaces) */
+  --color-stone-50: #f7f5f2;
+  --color-stone-100: #efece6;
+  --color-stone-200: #e4dfd5;
+  --color-stone-300: #d4cdc0;
+
+  /* Terracotta Copper (Primary Brand Signature) */
+  --color-copper-300: #f6ad7b;
+  --color-copper-400: #f08a4b;
+  --color-copper-500: #d96b27;
+  --color-copper-600: #c25818;
+  --color-copper-700: #9e4511;
+
+  /* Blueprint Teal (Verification & Technical Precision) */
+  --color-blueprint-300: #5eead4;
+  --color-blueprint-400: #2dd4bf;
+  --color-blueprint-500: #14b8a6;
+  --color-blueprint-600: #0f766e;
+  --color-blueprint-700: #115e59;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-stone-50 text-zinc-900 antialiased transition-colors duration-200 dark:bg-obsidian-950 dark:text-zinc-100;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+
+  ::selection {
+    @apply bg-copper-500/30 text-copper-300;
+  }
+}
+
+/* Textura arquitetônica sutil de blueprint para heros e destaques */
+.bg-blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
